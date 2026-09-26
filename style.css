@@ -1,0 +1,236 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+  overflow: hidden;
+  padding: 30px 20px;
+}
+
+.words {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  z-index: 10;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  line-height: 1.3;
+  text-shadow: 0 0 15px rgba(68, 151, 246, 0.6), 0 0 25px rgba(56, 159, 249, 0.4);
+  animation: fadeInText 2s ease-in forwards;
+}
+
+/* Container & Gentle Swaying Animation */
+.flower-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform-origin: bottom center;
+  margin: auto 0; /* Centers flower vertically between top and bottom text */
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+/* Stem Growth Animation */
+.stem {
+  width: 12px;
+  height: 200px; /* Reduced height to fit properly without overlapping */
+  background: linear-gradient(to right, #2e7d32, #4caf50, #1b5e20);
+  border-radius: 6px;
+  transform-origin: bottom center;
+  animation: grow-stem 2.5s ease-out forwards;
+}
+
+/* Tulip Leaves (Long & Curved) */
+.leaf {
+  position: absolute;
+  width: 45px;
+  height: 130px;
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  opacity: 0;
+  transform-origin: bottom center;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.leaf-left {
+  bottom: 15px;
+  left: -30px;
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-25deg) scale(0);
+  animation: grow-leaf-left 1.8s 1.2s forwards ease-out;
+}
+
+.leaf-right {
+  bottom: 30px;
+  right: -30px;
+  border-radius: 0 100% 0 100%;
+  transform: rotate(25deg) scale(0);
+  animation: grow-leaf-right 1.8s 1.5s forwards ease-out;
+}
+
+/* Tulip Head Positioning */
+.tulip-head {
+  position: absolute;
+  top: -100px;
+  width: 90px;
+  height: 110px;
+}
+
+/* Base Petal Styling */
+.tulip-petal {
+  position: absolute;
+  bottom: 0;
+  width: 55px;
+  height: 100px;
+  border-radius: 50% 50% 45% 45% / 80% 80% 20% 20%;
+  transform-origin: bottom center;
+  opacity: 0;
+}
+
+/* Back Petal */
+.petal-back {
+  left: 17px;
+  height: 105px;
+  background: linear-gradient(to top, #0056b3, #0088fe, #70c1ff);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+  animation: bloom-back 1.2s 2.3s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Left Outer Petal */
+.petal-left {
+  left: 0;
+  background: linear-gradient(135deg, #0099ff, #70c1ff, #c2e9ff);
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+  animation: bloom-left 1.5s 2.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Right Outer Petal */
+.petal-right {
+  right: 0;
+  background: linear-gradient(-135deg, #0099ff, #70c1ff, #c2e9ff);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+  animation: bloom-right 1.5s 2.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Center Front Petal */
+.petal-center {
+  left: 17px;
+  height: 105px;
+  background: linear-gradient(to top, #0077e6, #3fa9ff, #e0f7fa);
+  box-shadow: 0 4px 15px rgba(0, 153, 255, 0.4);
+  z-index: 5;
+  animation: bloom-center 1.3s 2.7s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+
+@keyframes fadeInText {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grow-stem {
+  0% {
+    height: 0;
+  }
+  100% {
+    height: 200px;
+  }
+}
+
+@keyframes grow-leaf-left {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-25deg) scale(1);
+  }
+}
+
+@keyframes grow-leaf-right {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(25deg) scale(1);
+  }
+}
+
+@keyframes bloom-back {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bloom-left {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-18deg) scale(1);
+  }
+}
+
+@keyframes bloom-right {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(18deg) scale(1);
+  }
+}
+
+@keyframes bloom-center {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sway {
+  0% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(2deg);
+  }
+}
